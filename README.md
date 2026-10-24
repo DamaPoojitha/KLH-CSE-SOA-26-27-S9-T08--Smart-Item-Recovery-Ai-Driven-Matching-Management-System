@@ -45,6 +45,7 @@ Traditional Lost & Found systems primarily rely on manual reporting, record keep
 ### 💡 Proposed Solution
 
 Develop a centralized, secure, and intelligent portal that enables users to report lost and found items and uses text-based similarity matching to identify potential matches.
+<img width="970" height="526" alt="image" src="https://github.com/user-attachments/assets/967bbe77-dfbb-4040-a61c-3f32e79896e8" />
 
 The microservices-based design separates the application's major responsibilities into independent services, making the system easier to maintain, test, and extend.
 
@@ -154,6 +155,7 @@ The final service communication patterns, database ownership, and deployment con
 ---
 
 ## 🛠️ Technology Stack
+<img width="975" height="505" alt="image" src="https://github.com/user-attachments/assets/03c61a5e-19d0-43b0-b726-e86e8d81e2a6" />
 
 | Technology | Purpose |
 |---|---|
