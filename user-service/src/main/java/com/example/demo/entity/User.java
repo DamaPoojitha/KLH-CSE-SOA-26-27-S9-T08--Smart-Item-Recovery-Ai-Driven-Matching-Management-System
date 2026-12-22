@@ -10,20 +10,23 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private String name;
+    private String rollNo;
     private String username;
 
     @Column(unique = true)
     private String email;
 
     private String password;
-
     private String role;
 
     public User() {
     }
 
-    public User(Long id, String username, String email, String password, String role) {
+    public User(Long id, String name, String rollNo, String username, String email, String password, String role) {
         this.id = id;
+        this.name = name;
+        this.rollNo = rollNo;
         this.username = username;
         this.email = email;
         this.password = password;
@@ -36,6 +39,25 @@ public class User {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+        if (this.username == null) {
+            this.username = name;
+        }
+    }
+
+    public String getRollNo() {
+        return rollNo;
+    }
+
+    public void setRollNo(String rollNo) {
+        this.rollNo = rollNo;
     }
 
     public String getUsername() {

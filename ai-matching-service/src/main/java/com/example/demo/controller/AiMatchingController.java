@@ -18,9 +18,11 @@ public class AiMatchingController {
     private AiMatchingService aiMatchingService;
 
     @PostMapping("/match")
-    public List<MatchResponse> matchItems(@RequestBody MatchRequest request) {
+    public List<MatchResponse> matchItems(
+            @RequestBody MatchRequest request,
+            @RequestHeader(value = "Authorization", required = false) String authHeader) {
 
-        return aiMatchingService.findMatches(request.getDescription());
+        return aiMatchingService.findMatches(request.getDescription(), authHeader);
 
     }
 }
