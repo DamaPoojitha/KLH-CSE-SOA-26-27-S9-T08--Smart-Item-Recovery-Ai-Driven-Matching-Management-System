@@ -96,6 +96,9 @@ The microservices-based design separates the application's major responsibilitie
 - Integration testing using Spring Boot testing tools.
 - Potential CI/CD automation using GitHub Actions.
 
+### 8. JWT Authentication
+- Implements secure, token-based authentication using Spring Security and JSON Web Tokens to verify users and protect application endpoints from unauthorized access.
+
 ---
 
 ## 🏗️ System Architecture
