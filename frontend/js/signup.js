@@ -1,25 +1,56 @@
-document.getElementById('signupForm').addEventListener('submit', (e) => {
+const signupForm = document.getElementById("signupForm");
+const API_BASE = "http://localhost:8080";
+signupForm.addEventListener("submit", async function (e) {
   e.preventDefault();
 
-  const email = document.getElementById('signupEmail').value.trim();
-  const pass = document.getElementById('signupPassword').value;
-  const confirm = document.getElementById('confirmPassword').value;
+  const name = document.getElementById("name").value.trim();
+  const rollNo = document.getElementById("rollno").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
 
-  if (!email.endsWith('@klh.edu.in')) {
-    alert('Use your KLH campus email.');
+  // KLH email validation
+  if (!email.endsWith("@klh.edu.in")) {
+    alert("Please use your KLH campus email.");
     return;
   }
 
-  if (pass !== confirm) {
-    alert('Passwords do not match.');
+  // Password validation
+  if (password !== confirmPassword) {
+    alert("Passwords do not match.");
     return;
   }
 
-  alert('Verification link sent to ' + email + ' (simulation).');
+  const userData = {
+    name: name,
+    rollNo: rollNo,
+    email: email,
+    password: password
+  };
 
-  setTimeout(() => {
-    localStorage.setItem('user', email);
-    alert('Email verified! You can now login.');
-    window.location.href = 'index.html';
-  }, 1400);
+  try {
+    const response = await fetch(`${API_BASE}/auth/register`, {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify(userData)
+});
+
+    const message = await response.text();
+
+    if (response.ok) {
+      alert("Registration Successful!");
+
+      localStorage.setItem("userEmail", email);
+
+      window.location.href = "index.html";
+    } else {
+      alert(message);
+    }
+
+  } catch (error) {
+    console.error(error);
+    alert("Cannot connect to server. Please start API Gateway and User Service.");
+  }
 });
