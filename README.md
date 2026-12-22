@@ -105,40 +105,8 @@ The microservices-based design separates the application's major responsibilitie
 
 The application follows a microservices-based design in which each service handles a distinct business responsibility.
 
-```text
-                  ┌───────────────────────┐
-                  │      React.js UI      │
-                  └───────────┬───────────┘
-                              │
-                              ▼
-                  ┌───────────────────────┐
-                  │   Spring Cloud        │
-                  │      API Gateway      │
-                  └───────────┬───────────┘
-                              │
-             ┌────────────────┼────────────────┐
-             │                │                │
-             ▼                ▼                ▼
-      ┌─────────────┐  ┌─────────────┐  ┌─────────────┐
-      │ User Service│  │ Item Service│  │ AI Matching │
-      │             │  │             │  │   Service   │
-      └──────┬──────┘  └──────┬──────┘  └──────┬──────┘
-             │                │                │
-             ▼                ▼                ▼
-      ┌─────────────┐  ┌─────────────┐  ┌─────────────┐
-      │ User Data   │  │ Item Data   │  │ Similarity  │
-      │   Storage   │  │   Storage   │  │ Processing  │
-      └─────────────┘  └─────────────┘  └─────────────┘
+<img width="1185" height="1327" alt="Neon JWT Microservices Architecture" src="https://github.com/user-attachments/assets/2244de9d-9700-4775-a4ef-d62c7984d9f6" />
 
-                  ┌───────────────────────┐
-                  │ Notification Service  │
-                  └───────────────────────┘
-
-                  ┌───────────────────────┐
-                  │ Netflix Eureka Server │
-                  │   Service Discovery   │
-                  └───────────────────────┘
-```
 
 ### Architecture Components
 
