@@ -120,6 +120,7 @@ The application follows a microservices-based design in which each service handl
 | Notification Service | Match alerts and item-related updates |
 | Eureka Server | Microservice registration and discovery |
 | MySQL | Relational data storage, according to the configured database design |
+| JWT | Implemented secure JWT-based authentication using Spring Security |
 
 The final service communication patterns, database ownership, and deployment configuration depend on the implemented application.
 
